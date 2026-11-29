@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>YYS29-R3 Saat jabatan diserahkan</title>
+<link rel="stylesheet" href="base.css">
+<style>
+:root { --bg:#1F3D2B; --green:#1F3D2B; --green2:#173022; --cream:#EFE6D2; --cream2:#E2D6BA; --cream3:#D3C5A4; --gold:#C9A227; --gold2:#A9851A; }
+body { font-family: "Plus Jakarta Sans", sans-serif; color: var(--cream); }
+.serif { font-family: "Fraunces", serif; }
+#bgBase { background: radial-gradient(110% 75% at 50% 40%, #2A4D37 0%, #1F3D2B 50%, #142A1D 100%); }
+#linen { background-image: repeating-linear-gradient(45deg, rgba(239,230,210,.025) 0 2px, transparent 2px 14px), repeating-linear-gradient(-45deg, rgba(0,0,0,.05) 0 2px, transparent 2px 16px); }
+#sweep { position:absolute; left:-600px; top:-200px; width:700px; height:2600px; background: linear-gradient(90deg, transparent, rgba(201,162,39,.10), transparent); transform-origin:50% 50%; }
+.glow { position:absolute; width:1000px; height:1000px; border-radius:50%; }
+#glowA { background: radial-gradient(circle, rgba(201,162,39,.12), transparent 62%); }
+#cam { position:absolute; inset:0; transform-origin:50% 55%; }
+
+#pill { position:absolute; top:14px; left:50%; height:66px; padding:0 34px; border-radius:40px; background:var(--gold); color:var(--green);
+  font-weight:800; font-size:32px; letter-spacing:.07em; display:flex; align-items:center; white-space:nowrap; }
+#head { position:absolute; left:0; width:1080px; top:360px; text-align:center; font-family:"Fraunces", serif; font-weight:800; font-size:94px; line-height:1.1; letter-spacing:.005em; }
+#head .ln { display:block; white-space:nowrap; }
+#head .ln:nth-child(2) { color:var(--gold); }
+
+.q { position:absolute; left:70px; width:940px; top:100px; text-align:center; font-weight:800; font-size:54px; line-height:1.2; }
+
+#folder { position:absolute; left:120px; top:250px; width:840px; height:1060px; transform-origin:50% 0; }
+#fback { position:absolute; left:0; right:0; top:60px; bottom:0; background:var(--cream2); border-radius:22px; box-shadow:0 40px 80px rgba(0,0,0,.35); }
+#fback::before { content:""; position:absolute; left:0; top:-56px; width:320px; height:80px; background:var(--cream2); border-radius:22px 22px 0 0; }
+#inner { position:absolute; left:40px; right:40px; top:100px; bottom:40px; }
+#sk { position:absolute; left:0; top:0; width:400px; height:270px; background:#FBF7EC; border-radius:10px; box-shadow:0 6px 14px rgba(60,40,0,.15); padding:26px 30px; transform-origin:30% 80%; }
+#sk b { font-family:"Fraunces", serif; font-weight:800; font-size:76px; color:var(--green); line-height:1; display:block; }
+#sk i { display:block; height:11px; background:#E4DAC2; border-radius:6px; margin-top:16px; }
+#stamp { position:absolute; left:470px; top:20px; width:230px; height:230px; }
+.slot { position:absolute; left:0; right:0; height:120px; border:4px dashed rgba(31,61,43,.28); border-radius:14px; }
+.sheet { position:absolute; left:0; right:0; height:120px; background:#FBF7EC; border-radius:14px; box-shadow:0 10px 22px rgba(60,40,0,.18);
+  display:flex; align-items:center; padding:0 30px 0 44px; overflow:hidden; }
+.sheet::before { content:""; position:absolute; left:0; top:0; bottom:0; width:14px; background:var(--gold); }
+.sheet span { font-style:italic; font-weight:700; font-size:39px; line-height:1.15; color:var(--green); letter-spacing:-.005em; }
+.sheet .glint { position:absolute; top:-20px; bottom:-20px; width:90px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent); transform:skewX(-20deg); left:0; }
+#edges { position:absolute; right:-14px; top:100px; bottom:16px; width:30px; }
+#edges i { position:absolute; top:0; bottom:0; width:100%; background:#FBF7EC; border-radius:0 10px 10px 0; border-right:2px solid #D8CBAA; }
+#cover { position:absolute; left:0; right:0; top:60px; bottom:0; transform-origin:0 50%; border-radius:22px; background:var(--cream);
+  box-shadow: inset 0 0 0 2px rgba(0,0,0,.03), 0 20px 50px rgba(0,0,0,.25); }
+#coverFace { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+#coverFace .plate { border:4px solid var(--green); border-radius:14px; padding:30px 44px; text-align:center; color:var(--green); font-weight:800; font-size:58px; letter-spacing:.06em; line-height:1.15; }
+#coverFace .rule { width:160px; height:10px; background:var(--gold); border-radius:6px; margin-top:40px; }
+#coverIn { position:absolute; inset:0; border-radius:22px; background:linear-gradient(90deg, var(--cream3), var(--cream2)); }
+#dim { position:absolute; left:-200px; right:-200px; top:-400px; bottom:-400px; background:rgba(20,42,29,.78); }
+
+.bub { position:absolute; width:740px; background:#FFF9EC; color:var(--green); border-radius:34px; padding:30px 38px; font-weight:700; font-size:46px; line-height:1.22; box-shadow:0 24px 50px rgba(0,0,0,.35); }
+.bub::after { content:""; position:absolute; bottom:-26px; width:0; height:0; border-left:22px solid transparent; border-right:22px solid transparent; border-top:30px solid #FFF9EC; }
+.bub.l::after { left:70px; } .bub.r::after { right:70px; }
+
+#s4 { position:absolute; left:80px; width:920px; top:500px; text-align:center; font-family:"Fraunces", serif; font-weight:800; font-size:86px; line-height:1.12; }
+
+#name { position:absolute; left:0; width:1080px; top:690px; text-align:center; font-family:"Fraunces", serif; font-weight:800; font-size:80px; }
+#ribbon { position:absolute; left:50%; top:810px; height:96px; padding:0 60px; border-top:3px solid var(--gold); border-bottom:3px solid var(--gold);
+  display:flex; align-items:center; white-space:nowrap; color:var(--gold); font-weight:700; font-size:46px; letter-spacing:.02em; }
+#cta { position:absolute; left:80px; width:920px; top:980px; height:190px; border-radius:30px; background:var(--gold); color:var(--green);
+  display:flex; align-items:center; justify-content:center; text-align:center; font-weight:800; font-size:52px; line-height:1.18; padding:0 70px; box-shadow:0 22px 44px rgba(0,0,0,.35); overflow:hidden; }
+#cta .shine { position:absolute; top:-20px; bottom:-20px; left:0; width:130px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent); transform:skewX(-20deg); }
+#cta span { position:relative; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bg" id="bgBase"></div>
+  <div class="bg" id="linen"></div>
+  <div class="glow" id="glowA"></div>
+  <div id="sweep"></div>
+  <div id="box"><div id="cam">
+    <div id="pill">KETUA &amp; PENGURUS YAYASAN</div>
+    <div id="head"><span class="ln">SUATU HARI,</span><span class="ln">JABATAN ANDA</span><span class="ln">DISERAHKAN KE</span><span class="ln">ORANG LAIN.</span></div>
+
+    <div id="folder">
+      <div id="fback"></div>
+      <div id="inner">
+        <div id="sk"><b>SK</b><i style="width:80%"></i><i></i><i style="width:60%"></i></div>
+        <svg id="stamp" viewBox="0 0 200 200">
+          <g transform="rotate(-14 100 100)" fill="none" stroke="#9C3B2E" stroke-opacity=".85">
+            <circle cx="100" cy="100" r="88" stroke-width="7"/>
+            <circle cx="100" cy="100" r="70" stroke-width="3"/>
+            <circle cx="100" cy="100" r="79" stroke-width="5" stroke-dasharray="3 9"/>
+            <path d="M100 62l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z" fill="#9C3B2E" fill-opacity=".85" stroke="none"/>
+          </g>
+        </svg>
+        <div class="slot" style="top:310px"></div><div class="slot" style="top:442px"></div><div class="slot" style="top:574px"></div><div class="slot" style="top:706px"></div><div class="slot" style="top:838px"></div>
+        <div class="sheet" style="top:310px"><span>Berita Acara Serah Terima &amp; Memori Jabatan</span><i class="glint"></i></div>
+        <div class="sheet" style="top:442px"><span>Register Keputusan Pembina &amp; Arsip Notulen</span><i class="glint"></i></div>
+        <div class="sheet" style="top:574px"><span>Daftar Induk Aset &amp; Perhitungan Penyusutan</span><i class="glint"></i></div>
+        <div class="sheet" style="top:706px"><span>Matriks Kewenangan &amp; Batas Persetujuan</span><i class="glint"></i></div>
+        <div class="sheet" style="top:838px"><span>Panduan Suksesi Kepemimpinan Yayasan</span><i class="glint"></i></div>
+      </div>
+      <div id="edges"><i style="right:0"></i><i style="right:8px"></i><i style="right:16px"></i></div>
+      <div id="cover"><div id="coverIn"></div><div id="coverFace"><div class="plate">SERAH TERIMA<br>JABATAN</div><div class="rule"></div></div></div>
+    </div>
+
+    <div class="q" id="q1">Pengganti Anda menerima apa?</div>
+    <div class="q" id="q2">Kalau isinya hanya SK dan stempel…</div>
+
+    <div class="bub r" id="bb0" style="left:240px; top:300px">"Rapat Pembina selama ini memutuskan apa?"</div>
+    <div class="bub l" id="bb1" style="left:80px; top:600px">"Aset mana yang masih atas nama pribadi?"</div>
+    <div class="bub r" id="bb2" style="left:260px; top:900px">"Siapa yang boleh menyetujui pembayaran?"</div>
+
+    <div id="s4">…pengganti Anda harus menebak semuanya.</div>
+
+    <div id="name">Sistem Tata Kelola Yayasan</div>
+    <div id="ribbon">172 dokumen · 14 kategori</div>
+    <div id="cta"><i class="shine"></i><span>Serahkan yayasan dengan aturan yang tertulis</span></div>
+  </div></div>
+</div>
+<script src="engine.js"></script>
+<script>
+const { P, put, inout, ease, lerp, clamp } = E;
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const DUR = 23.5;
+const lines = $$('#head .ln');
+const s4w = E.splitWords($('#s4'));
+const sheets = $$('.sheet'), slots = $$('.slot'), bubs = [0,1,2].map(i => $('#bb'+i));
+const SH = [12.15, 13.2, 14.25, 15.3, 16.35];   // waktu tiap lembar masuk
+
+function render(t) {
+  // latar
+  put($('#sweep'), { x: ((t * 70) % 2400) - 200, r: 18 });
+  put($('#glowA'), { x: 40 + Math.sin(t*.3)*120, y: (E.R45 ? 100 : 380) + Math.cos(t*.25)*160 });
+  $('#linen').style.backgroundPosition = `${(t*5).toFixed(1)}px ${(t*3).toFixed(1)}px`;
+  let cs = 1 + .03 * P(t, 12, 17.4, ease.io2) - .03 * P(t, 17.4, 18.4, ease.io2) + .02 * P(t, 10, 12, ease.io2) - .02 * P(t, 11.9, 12.3, ease.io2);
+  put($('#cam'), { s: cs });
+
+  // pill: ada di frame 0
+  const pill = $('#pill');
+  put(pill, { x: -pill.offsetWidth/2, s: lerp(.95, 1, P(t, 0, .4, ease.backS)) });
+
+  // headline: frame 0 sudah terbaca (redup), lalu tiap baris mendarat penuh
+  lines.forEach((l, i) => {
+    const a = .1 + i*.38;
+    const p = P(t, a, a + .55, ease.out4);
+    const po = P(t, 2.75 + i*.05, 3.1 + i*.05, ease.in3);
+    put(l, { y: (1-p)*26 - po*60, o: lerp(.4, 1, p) * (1 - po), blur: po*10 });
+  });
+
+  // teks atas scene 2
+  put($('#q1'), inout(t, 3.25, 4.55, .5, .3, { dy: 30 }));
+  put($('#q2'), inout(t, 4.6, 12.0, .5, .35, { dy: 30 }));
+
+  // map: masuk dari bawah 3.0, sampul terbuka 3.6–4.6
+  const fin = P(t, 2.95, 3.6, ease.out4);
+  const fs = P(t, 18.15, 18.85, ease.io3);
+  const fade4 = P(t, 9.9, 10.3) * (1 - P(t, 11.8, 12.2));
+  put($('#folder'), { y: (1-fin)*900 + lerp(0, -175, fs), s: lerp(1, .5, fs) * lerp(1, .94, fade4), o: fin * (1 - .88*fade4) });
+  put($('#dim'), { o: fade4 });
+  // sampul: sx = cos(sudut)
+  const open = P(t, 3.6, 4.6, ease.io3) * (1 - P(t, 17.5, 18.1, ease.io3));
+  const ang = open * 168 * Math.PI / 180;
+  const sx = Math.cos(ang);
+  put($('#cover'), { sx, sy: 1 });
+  $('#coverFace').style.opacity = sx > 0 ? 1 : 0;
+  $('#coverIn').style.opacity = sx > 0 ? 0 : 1;
+  // map penuh: tepi kertas terlihat setelah ditutup
+  put($('#edges'), { o: P(t, 17.9, 18.2) });
+  // isi map redup saat gelembung (scene 3) & pernyataan (scene 4)
+  const dimIn = .35 * P(t, 5.9, 6.4) * (1 - P(t, 9.8, 10.2)) + .8 * fade4;
+  $('#inner').style.opacity = (1 - dimIn).toFixed(3);
+  $('#cover').style.opacity = (1 - dimIn).toFixed(3);
+  // SK & stempel: sedikit "jatuh" masuk saat sampul terbuka
+  put($('#sk'), { y: (1-P(t, 4.1, 4.7, ease.backS))*-40, r: -2 });
+  put($('#stamp'), { s: lerp(1.5, 1, P(t, 4.5, 4.8, ease.out4)), o: P(t, 4.5, 4.6) });
+
+  // gelembung pertanyaan bergantian
+  bubs.forEach((b, i) => {
+    const a = 6.1 + i*1.2;
+    const pin = P(t, a, a + .45, ease.backS);
+    const po = P(t, 9.75, 10.1, ease.in2);
+    const fl = Math.sin(t*1.6 + i*2) * 6;
+    put(b, { y: (1-pin)*40 + fl - po*30, s: lerp(.6, 1, pin), o: P(t, a, a+.2) * (1 - po), blur: po*8 });
+    b.style.transformOrigin = i === 1 ? '15% 100%' : '85% 100%';
+  });
+
+  // scene 4: pernyataan
+  s4w.forEach((w, i) => {
+    const a = 10.15 + i*.07;
+    const po = P(t, 11.75, 12.05, ease.in3);
+    put(w, { y: (1-P(t, a, a+.5, ease.out4))*36 - po*30, o: P(t, a, a+.35)*(1-po), blur: (1-P(t, a, a+.4))*8 + po*8 });
+  });
+
+  // scene 5: lembar masuk satu per satu
+  sheets.forEach((sh, i) => {
+    const a = SH[i];
+    const p = P(t, a, a + .6, ease.out4);
+    put(sh, { x: (1-p)*1100, r: (1-p)*6, o: t >= a ? 1 : 0 });
+    put(sh.querySelector('.glint'), { x: lerp(-150, 900, clamp((t - a - .5)/.6)) });
+    slots[i].style.opacity = (1 - P(t, a + .4, a + .6)).toFixed(3);
+  });
+
+  // scene 6: nama + pita
+  put($('#name'), inout(t, 18.55, null, .5, 0, { dy: 40 }));
+  const rib = $('#ribbon');
+  const rp = P(t, 18.85, 19.4, ease.out4);
+  put(rib, { x: -rib.offsetWidth/2, sx: rp, sy: 1, o: rp > 0 ? 1 : 0 });
+  rib.style.color = `rgba(201,162,39,${clamp((t-19.1)/.3).toFixed(2)})`;
+  // scene 7: tombol emas
+  const cp = P(t, 20.0, 20.55, ease.backS);
+  const pulse = t > 21 ? 1 + .02 * Math.max(0, Math.sin((t - 21) * 3.6)) : 1;
+  put($('#cta'), { y: (1-cp)*120, o: P(t, 20, 20.25), s: pulse });
+  put($('#cta .shine'), { x: lerp(-200, 1100, ease.io2(clamp((t - 20.8)/1)) ) });
+}
+
+E.mount(render, DUR);
+render(0);
+</script>
+</body>
+</html>

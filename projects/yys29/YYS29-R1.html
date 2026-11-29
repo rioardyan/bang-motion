@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>YYS29-R1 Tebak tugas siapa</title>
+<link rel="stylesheet" href="base.css">
+<style>
+:root { --bg:#14213D; --navy:#14213D; --navy2:#1C2C52; --white:#FFFFFF; --mus:#F2B33D; --mus2:#D9982A; }
+body { font-family: "Plus Jakarta Sans", sans-serif; color: var(--white); }
+#bgBase { background: radial-gradient(120% 70% at 50% 35%, #1B2B50 0%, #14213D 55%, #0F1A33 100%); }
+#grid { background-image: radial-gradient(circle, rgba(255,255,255,.07) 2px, transparent 2.6px); background-size: 54px 54px; }
+.glow { position:absolute; width:900px; height:900px; border-radius:50%; left:0; top:0; }
+#glowA { background: radial-gradient(circle, rgba(64,96,170,.38), transparent 65%); }
+#glowB { background: radial-gradient(circle, rgba(242,179,61,.13), transparent 62%); }
+#cam { position:absolute; inset:0; transform-origin:50% 45%; }
+
+#pill { position:absolute; top:20px; left:50%; height:66px; padding:0 34px; border-radius:40px; background:var(--mus); color:var(--navy);
+  font-weight:800; font-size:31px; letter-spacing:.06em; display:flex; align-items:center; white-space:nowrap; transform-origin:50% 50%; }
+#headWrap { position:absolute; left:0; width:1080px; top:520px; transform-origin:50% 0; }
+#head { font-weight:800; font-size:118px; line-height:1.04; text-align:center; letter-spacing:-.01em; }
+#head .ln { display:block; white-space:nowrap; }
+#caret { position:absolute; width:10px; height:110px; background:var(--mus); border-radius:4px; left:0; top:0; }
+
+.card { position:absolute; left:80px; top:290px; width:920px; height:500px; background:var(--white); border-radius:40px;
+  box-shadow: 0 30px 60px rgba(5,10,25,.45); display:flex; align-items:center; justify-content:center; padding:0 70px; }
+.card .q { color:var(--navy); font-weight:800; font-size:70px; line-height:1.16; text-align:center; letter-spacing:-.01em; }
+.card .bar { position:absolute; top:0; left:50%; width:140px; height:14px; margin-left:-70px; background:var(--mus); border-radius:0 0 10px 10px; }
+.card .dots { position:absolute; bottom:34px; left:0; right:0; display:flex; justify-content:center; gap:16px; }
+.card .dots i { width:16px; height:16px; border-radius:50%; background:#D5DAE5; }
+.card .dots i.on { background:var(--navy); width:44px; border-radius:10px; }
+
+.btn { position:absolute; left:80px; width:920px; height:124px; border-radius:60px; border:4px solid rgba(255,255,255,.55);
+  display:flex; align-items:center; justify-content:center; font-weight:800; font-size:46px; letter-spacing:.06em; color:#fff; }
+.btn .fill { position:absolute; inset:-4px; border-radius:60px; background:var(--mus); transform-origin:50% 50%; }
+.btn .hov { position:absolute; inset:-4px; border-radius:60px; border:4px solid #fff; box-shadow:0 0 0 8px rgba(255,255,255,.14); }
+.btn .lab { position:relative; }
+.btn .chk { position:absolute; right:22px; top:50%; width:74px; height:74px; margin-top:-37px; border-radius:50%; background:var(--navy); display:flex; align-items:center; justify-content:center; }
+.btn .chk svg { width:44px; height:44px; }
+
+#st { position:absolute; left:80px; width:920px; top:340px; font-weight:800; font-size:84px; line-height:1.18; letter-spacing:-.015em; text-align:center; }
+#st .mk { color:var(--mus); }
+
+.unit { position:absolute; left:80px; width:920px; height:360px; }
+.unit .back { position:absolute; left:0; right:0; top:58px; height:300px; background:var(--mus2); border-radius:26px; }
+.unit .back::before { content:""; position:absolute; left:0; top:-40px; width:300px; height:70px; background:var(--mus2); border-radius:22px 22px 0 0; }
+.unit .sheet { position:absolute; left:46px; right:46px; top:8px; height:250px; background:#fff; border-radius:16px; padding:24px 36px 0;
+  box-shadow:0 -6px 18px rgba(0,0,0,.12); }
+.unit .sheet .tt { color:var(--navy); font-style:italic; font-weight:700; font-size:39px; line-height:1.2; }
+.unit .sheet .ln { height:10px; background:#E3E7EF; border-radius:6px; margin-top:16px; }
+.unit .front { position:absolute; left:0; right:0; top:150px; height:210px; background:var(--mus); border-radius:26px;
+  display:flex; align-items:center; padding:0 50px; color:var(--navy); font-weight:800; font-size:56px; letter-spacing:.01em;
+  box-shadow:0 -10px 24px rgba(10,20,40,.18); }
+.unit .front .n { font-variant-numeric: tabular-nums; display:inline-block; min-width:1.2em; text-align:right; }
+
+#folders { position:absolute; left:0; top:0; width:1080px; height:1330px; transform-origin:50% 0; }
+#name { position:absolute; left:0; width:1080px; top:790px; text-align:center; font-weight:800; font-size:72px; letter-spacing:-.01em; }
+#ribbon { position:absolute; left:40px; width:1000px; top:900px; height:156px; background:#fff; color:var(--navy);
+  clip-path: polygon(0 0, 100% 0, 97% 50%, 100% 100%, 0 100%, 3% 50%); display:flex; align-items:center; justify-content:center; text-align:center;
+  font-weight:700; font-size:41px; line-height:1.3; padding:0 80px; }
+#cta { position:absolute; left:80px; width:920px; top:1120px; height:140px; border-radius:80px; background:var(--mus); color:var(--navy);
+  display:flex; align-items:center; justify-content:center; gap:22px; font-weight:800; font-size:47px; box-shadow:0 20px 40px rgba(0,0,0,.35); }
+#cta svg { width:46px; height:46px; }
+#ctaShine { position:absolute; inset:0; border-radius:80px; overflow:hidden; }
+#ctaShine i { position:absolute; top:-20px; bottom:-20px; width:120px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent); transform:skewX(-20deg); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bg" id="bgBase"></div>
+  <div class="glow" id="glowA"></div>
+  <div class="glow" id="glowB"></div>
+  <div class="bg" id="grid"></div>
+  <div id="box"><div id="cam">
+    <div id="pill">PEMBINA · PENGURUS · PENGAWAS YAYASAN</div>
+    <div id="headWrap"><div id="head"><span class="ln">TEBAK, INI</span><span class="ln">TUGAS SIAPA?</span></div><div id="caret"></div></div>
+
+    <div class="card" id="c0"><div class="bar"></div><div class="q">Mengangkat dan memberhentikan Pengurus</div><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+    <div class="card" id="c1"><div class="bar"></div><div class="q">Memeriksa keuangan yayasan</div><div class="dots"><i></i><i class="on"></i><i></i><i></i></div></div>
+    <div class="card" id="c2"><div class="bar"></div><div class="q">Mengesahkan program kerja dan anggaran tahunan</div><div class="dots"><i></i><i></i><i class="on"></i><i></i></div></div>
+    <div class="card" id="c3"><div class="bar"></div><div class="q">Menjalankan kegiatan yayasan sehari-hari</div><div class="dots"><i></i><i></i><i></i><i class="on"></i></div></div>
+
+    <div class="btn" id="b0" style="top:860px"><div class="fill"></div><div class="hov"></div><span class="lab">PEMBINA</span><div class="chk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#F2B33D" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    <div class="btn" id="b1" style="top:1010px"><div class="fill"></div><div class="hov"></div><span class="lab">PENGURUS</span><div class="chk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#F2B33D" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    <div class="btn" id="b2" style="top:1160px"><div class="fill"></div><div class="hov"></div><span class="lab">PENGAWAS</span><div class="chk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#F2B33D" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+
+    <div id="st">Kalau di yayasan Anda jawabannya beda-beda tiap orang, <span class="mk">tugas tiap organ belum tertulis.</span></div>
+
+    <div id="folders">
+      <div class="unit" id="u0" style="top:150px"><div class="back"></div><div class="sheet"><div class="tt">Template Berita Acara Rapat Pembina</div><div class="ln"></div></div><div class="front">PEMBINA —&nbsp;<span class="n">0</span>&nbsp;dokumen</div></div>
+      <div class="unit" id="u1" style="top:530px"><div class="back"></div><div class="sheet"><div class="tt">Uraian Tugas &amp; Batas Wewenang Ketua Yayasan</div><div class="ln"></div></div><div class="front">PENGURUS —&nbsp;<span class="n">0</span>&nbsp;dokumen</div></div>
+      <div class="unit" id="u2" style="top:910px"><div class="back"></div><div class="sheet"><div class="tt">Kertas Kerja Pemeriksaan Pengawas</div><div class="ln"></div></div><div class="front">PENGAWAS —&nbsp;<span class="n">0</span>&nbsp;dokumen</div></div>
+    </div>
+
+    <div id="name">Sistem Tata Kelola Yayasan</div>
+    <div id="ribbon">172 dokumen · 148 Word + 24 Excel berformula · 14 kategori</div>
+    <div id="cta"><div id="ctaShine"><i></i></div><span>Pastikan tiap organ tahu tugasnya</span><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="#14213D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div></div>
+</div>
+<script src="engine.js"></script>
+<script>
+const { P, put, inout, ease, lerp, clamp, count } = E;
+const $ = s => document.querySelector(s);
+const DUR = 23.5;
+
+// --- persiapan ---
+const pill = $('#pill');
+const lines = [...document.querySelectorAll('#head .ln')];
+const chars = lines.flatMap(l => E.splitChars(l));
+const caret = $('#caret');
+let caretPos = [];
+const stWords = E.splitWords($('#st'));
+const cards = [0,1,2,3].map(i => $('#c'+i));
+const btns = [0,1,2].map(i => $('#b'+i));
+const units = [0,1,2].map(i => $('#u'+i));
+const nums = units.map(u => u.querySelector('.n'));
+const target = [12, 15, 10];
+
+// jadwal kuis: [masuk kartu, menyala, keluar kartu, jawaban]
+const Q = [
+  { a: 2.5,  lit: 4.0,  b: 5.5,  ans: 0 },
+  { a: 5.5,  lit: 7.0,  b: 8.5,  ans: 2 },
+  { a: 8.5,  lit: 10.0, b: 11.5, ans: 0 },
+  { a: 11.5, lit: 12.8, b: 14.0, ans: 1 },
+];
+
+function measure() {
+  caretPos = chars.map(c => ({ x: c.offsetLeft + c.offsetWidth + 6, y: c.offsetTop + 8 }));
+}
+
+function render(t) {
+  // ---------- latar bergerak ----------
+  $('#grid').style.backgroundPosition = `${(t*6).toFixed(1)}px ${(-t*14).toFixed(1)}px`;
+  put($('#glowA'), { x: 90 + Math.sin(t*.35)*160, y: (E.R45?120:420) + Math.cos(t*.27)*140 });
+  put($('#glowB'), { x: 200 + Math.cos(t*.3)*200, y: (E.R45?500:1100) + Math.sin(t*.22)*160, s: 1 + .25*P(t,14,16) });
+
+  // kamera: dorongan kecil saat jawaban menyala, dorong pelan saat pernyataan
+  let cs = 1;
+  for (const q of Q) cs += .022 * (P(t, q.lit, q.lit+.25, ease.out3) - P(t, q.lit+.5, q.b, ease.io2));
+  cs += .035 * P(t, 14, 16.5, ease.io2) - .035 * P(t, 16.3, 16.8, ease.io2);
+  put($('#cam'), { s: cs });
+
+  // ---------- pill: ada di frame 0, menetap sampai akhir ----------
+  put(pill, { x: -pill.offsetWidth/2, s: lerp(.94, 1, P(t, 0, .4, ease.backS)) });
+
+  // ---------- headline: sudah terbaca di frame 0 (redup), lalu "diketik" penuh ----------
+  const typeA = .12, typeB = 1.3;
+  const k = (t - typeA) / (typeB - typeA) * chars.length;
+  chars.forEach((c, i) => {
+    const p = clamp(k - i);
+    put(c, { y: (1-ease.out3(p))*-10, o: lerp(.42, 1, p) });
+  });
+  const ci = clamp(Math.floor(k), 0, chars.length-1);
+  const cp = caretPos[ci] || { x: 0, y: 0 };
+  const blink = (Math.floor(t*3.2) % 2 === 0) ? 1 : .15;
+  put(caret, { x: cp.x, y: cp.y, o: (t < typeB ? 1 : blink) * (1 - P(t, 2.1, 2.4)) });
+  // pindah ke atas sebagai judul kecil saat kuis
+  const hp = P(t, 2.35, 2.95, ease.io3);
+  const hOut = P(t, 13.85, 14.2, ease.in3);
+  put($('#headWrap'), { y: lerp(0, -418, hp) + hOut*-30, s: lerp(1, .5, hp), o: 1 - hOut, blur: hOut*8 });
+
+  // ---------- kartu kuis ----------
+  cards.forEach((c, i) => {
+    const q = Q[i];
+    let x = 0, y = 0, r = 0, o = 0, s = 1;
+    const pin = P(t, q.a, q.a + .55, ease.out4);
+    if (i === 0) { y = (1-pin) * 700; r = (1-pin) * 4; }
+    else { x = (1-pin) * 1100; r = (1-pin) * 9; }
+    o = t >= q.a ? 1 : 0;
+    // keluar
+    if (i < 3) {
+      const po = P(t, q.b, q.b + .45, ease.in3);
+      x += -1150 * po; r += -10 * po;
+    } else {
+      const po = P(t, 14.0, 14.45, ease.in3);
+      y += 900 * po; r += 6 * po; o *= 1 - P(t, 14.3, 14.45);
+    }
+    if (t < q.a) o = 0;
+    put(c, { x, y, r, o, blur: (1-pin)*6 });
+  });
+
+  // ---------- tombol ----------
+  btns.forEach((b, j) => {
+    const pin = P(t, 2.75 + j*.12, 3.3 + j*.12, ease.backS);
+    const pout = P(t, 14.0 + j*.06, 14.4 + j*.06, ease.in3);
+    put(b, { y: (1-pin)*140 + pout*500, o: pin * (1 - pout), blur: (1-pin)*8 });
+    // menyala & hover
+    let lit = 0, hov = 0;
+    for (const q of Q) {
+      if (q.ans === j) lit = Math.max(lit, P(t, q.lit, q.lit + .28, ease.backS) * (1 - P(t, q.b - .05, q.b + .2, ease.in2)));
+      // "pilih-pilih" sebelum menyala: lompat 0→1→2→jawaban
+      const seq = [0,1,2];
+      for (let s = 0; s < 3; s++) {
+        const ta = q.lit - .9 + s*.26;
+        if (t >= ta && t < ta + .24 && seq[s] === j) hov = 1;
+      }
+    }
+    const fill = b.querySelector('.fill');
+    put(fill, { sx: lerp(.3, 1, clamp(lit)), sy: lerp(.6, 1, clamp(lit)), o: clamp(lit*1.6) });
+    put(b.querySelector('.hov'), { o: hov * (1 - lit) });
+    b.querySelector('.lab').style.color = lit > .5 ? '#14213D' : '#FFFFFF';
+    put(b.querySelector('.chk'), { s: ease.back(clamp((lit-.3)/.7)), o: clamp((lit-.3)/.3) });
+    put(b.querySelector('.lab'), { x: -28*clamp(lit) });
+  });
+
+  // ---------- scene 6: pernyataan ----------
+  const sIn = 14.25, sOut = 16.45;
+  stWords.forEach((w, i) => {
+    const a = sIn + i*.045;
+    const po = P(t, sOut - .3, sOut, ease.in3);
+    put(w, { y: (1-P(t, a, a+.45, ease.out4))*40 - po*40, o: P(t, a, a+.35) * (1 - po), blur: (1-P(t,a,a+.4))*8 + po*8 });
+  });
+
+  // ---------- scene 7: tiga map ----------
+  units.forEach((u, i) => {
+    const a = 16.55 + i*.55;
+    const pin = P(t, a, a + .55, ease.backS);
+    put(u, { y: (1-pin)*260, o: P(t, a, a+.3), blur: (1-P(t,a,a+.4))*6 });
+    put(u.querySelector('.sheet'), { y: (1-P(t, a+.35, a+.9, ease.out4))*130 });
+    nums[i].textContent = count(t, a + .15, a + 1.1, target[i]);
+  });
+  // scene 8: map mengecil ke atas
+  const fp = P(t, 19.9, 20.6, ease.io3);
+  put($('#folders'), { y: lerp(0, 30, fp), s: lerp(1, .55, fp) });
+
+  // ---------- scene 8: nama, pita, tombol ----------
+  put($('#name'), inout(t, 20.35, null, .5, 0, { dy: 50 }));
+  const rp = P(t, 20.65, 21.15, ease.out4);
+  const rib = $('#ribbon');
+  rib.style.clipPath = `polygon(${(50-50*rp)}% 0, ${(50+50*rp)}% 0, ${(50+47*rp)}% 50%, ${(50+50*rp)}% 100%, ${(50-50*rp)}% 100%, ${(50-47*rp)}% 50%)`;
+  put(rib, { o: rp > 0 ? 1 : 0 });
+  const cp2 = P(t, 21.05, 21.6, ease.backS);
+  const pulse = 1 + .025 * Math.max(0, Math.sin((t - 21.8) * 4.2)) * (t > 21.8 ? 1 : 0);
+  put($('#cta'), { y: (1-cp2)*120, o: P(t, 21.05, 21.3), s: pulse });
+  const sh = clamp((t - 21.7) / .9);
+  put($('#ctaShine i'), { x: lerp(-200, 1100, ease.io2(sh)) });
+}
+
+window.onStageReady = measure;
+E.mount(render, DUR);
+render(0);
+</script>
+</body>
+</html>

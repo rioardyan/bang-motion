@@ -1,0 +1,17 @@
+@import url("fonts/fonts.css");
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #000; overflow: hidden; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+.r45 #stage { height: 1350px; }
+/* Lapisan latar memenuhi seluruh frame */
+.bg { position: absolute; inset: 0; }
+/* Kotak isi: 1080 x 1330. 9:16 → mulai di y=250 (zona aman Reels: 250 atas, 340 bawah).
+   4:5 → kotak yang sama diperkecil 0.94 dan dipusatkan. */
+#box { position: absolute; left: 0; top: 250px; width: 1080px; height: 1330px; transform-origin: 50% 0; }
+.r45 #box { top: 50px; transform: scale(.94); }
+.abs { position: absolute; }
+.ch, .w { display: inline-block; will-change: transform, opacity; white-space: pre; }
+.w { white-space: pre; }
+.debug-safe #stage::before, .debug-safe #stage::after { content: ""; position: absolute; left: 0; right: 0; background: rgba(255,0,0,.25); z-index: 999; }
+.debug-safe #stage::before { top: 0; height: 250px; }
+.debug-safe #stage::after { bottom: 0; height: 340px; }
