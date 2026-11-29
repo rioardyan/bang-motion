@@ -101,7 +101,7 @@ body { font-family: "Plus Jakarta Sans", sans-serif; color: var(--white); }
 <script>
 const { P, put, inout, ease, lerp, clamp, count } = E;
 const $ = s => document.querySelector(s);
-const DUR = 23.5;
+const DUR = 34.0;   // mengikuti VO (32,8 dtk) + tahan 1 dtk
 
 // --- persiapan ---
 const pill = $('#pill');
@@ -118,10 +118,11 @@ const target = [12, 15, 10];
 
 // jadwal kuis: [masuk kartu, menyala, keluar kartu, jawaban]
 const Q = [
-  { a: 2.5,  lit: 4.0,  b: 5.5,  ans: 0 },
-  { a: 5.5,  lit: 7.0,  b: 8.5,  ans: 2 },
-  { a: 8.5,  lit: 10.0, b: 11.5, ans: 0 },
-  { a: 11.5, lit: 12.8, b: 14.0, ans: 1 },
+  // waktu "menyala" = saat VO menyebut jawabannya
+  { a: 1.55,  lit: 6.41,  b: 7.1,   ans: 0 },
+  { a: 7.1,   lit: 9.17,  b: 9.95,  ans: 2 },
+  { a: 9.95,  lit: 12.63, b: 13.3,  ans: 0 },
+  { a: 13.3,  lit: 15.6,  b: 16.75, ans: 1 },
 ];
 
 function measure() {
@@ -132,12 +133,12 @@ function render(t) {
   // ---------- latar bergerak ----------
   $('#grid').style.backgroundPosition = `${(t*6).toFixed(1)}px ${(-t*14).toFixed(1)}px`;
   put($('#glowA'), { x: 90 + Math.sin(t*.35)*160, y: (E.R45?120:420) + Math.cos(t*.27)*140 });
-  put($('#glowB'), { x: 200 + Math.cos(t*.3)*200, y: (E.R45?500:1100) + Math.sin(t*.22)*160, s: 1 + .25*P(t,14,16) });
+  put($('#glowB'), { x: 200 + Math.cos(t*.3)*200, y: (E.R45?500:1100) + Math.sin(t*.22)*160, s: 1 + .25*P(t,16.8,18.8) });
 
   // kamera: dorongan kecil saat jawaban menyala, dorong pelan saat pernyataan
   let cs = 1;
   for (const q of Q) cs += .022 * (P(t, q.lit, q.lit+.25, ease.out3) - P(t, q.lit+.5, q.b, ease.io2));
-  cs += .035 * P(t, 14, 16.5, ease.io2) - .035 * P(t, 16.3, 16.8, ease.io2);
+  cs += .035 * P(t, 16.8, 21.6, ease.io2) - .035 * P(t, 21.4, 21.9, ease.io2);
   put($('#cam'), { s: cs });
 
   // ---------- pill: ada di frame 0, menetap sampai akhir ----------
@@ -153,10 +154,10 @@ function render(t) {
   const ci = clamp(Math.floor(k), 0, chars.length-1);
   const cp = caretPos[ci] || { x: 0, y: 0 };
   const blink = (Math.floor(t*3.2) % 2 === 0) ? 1 : .15;
-  put(caret, { x: cp.x, y: cp.y, o: (t < typeB ? 1 : blink) * (1 - P(t, 2.1, 2.4)) });
+  put(caret, { x: cp.x, y: cp.y, o: (t < typeB ? 1 : blink) * (1 - P(t, 1.4, 1.6)) });
   // pindah ke atas sebagai judul kecil saat kuis
-  const hp = P(t, 2.35, 2.95, ease.io3);
-  const hOut = P(t, 13.85, 14.2, ease.in3);
+  const hp = P(t, 1.4, 1.95, ease.io3);
+  const hOut = P(t, 16.6, 16.95, ease.in3);
   put($('#headWrap'), { y: lerp(0, -418, hp) + hOut*-30, s: lerp(1, .5, hp), o: 1 - hOut, blur: hOut*8 });
 
   // ---------- kartu kuis ----------
@@ -172,8 +173,8 @@ function render(t) {
       const po = P(t, q.b, q.b + .45, ease.in3);
       x += -1150 * po; r += -10 * po;
     } else {
-      const po = P(t, 14.0, 14.45, ease.in3);
-      y += 900 * po; r += 6 * po; o *= 1 - P(t, 14.3, 14.45);
+      const po = P(t, 16.75, 17.2, ease.in3);
+      y += 900 * po; r += 6 * po; o *= 1 - P(t, 17.05, 17.2);
     }
     if (t < q.a) o = 0;
     put(c, { x, y, r, o, blur: (1-pin)*6 });
@@ -181,8 +182,8 @@ function render(t) {
 
   // ---------- tombol ----------
   btns.forEach((b, j) => {
-    const pin = P(t, 2.75 + j*.12, 3.3 + j*.12, ease.backS);
-    const pout = P(t, 14.0 + j*.06, 14.4 + j*.06, ease.in3);
+    const pin = P(t, 1.8 + j*.12, 2.35 + j*.12, ease.backS);
+    const pout = P(t, 16.75 + j*.06, 17.15 + j*.06, ease.in3);
     put(b, { y: (1-pin)*140 + pout*500, o: pin * (1 - pout), blur: (1-pin)*8 });
     // menyala & hover
     let lit = 0, hov = 0;
@@ -204,35 +205,40 @@ function render(t) {
   });
 
   // ---------- scene 6: pernyataan ----------
-  const sIn = 14.25, sOut = 16.45;
+  // kalimat pertama ikut VO 16,9 dtk; bagian kuning ikut "berarti tugasnya…" 19,2 dtk
+  const sOut = 21.65;
+  let mi = 0;
   stWords.forEach((w, i) => {
-    const a = sIn + i*.045;
+    const a = w.classList.contains('mk') ? 19.15 + (mi++)*.07 : 16.85 + i*.06;
     const po = P(t, sOut - .3, sOut, ease.in3);
     put(w, { y: (1-P(t, a, a+.45, ease.out4))*40 - po*40, o: P(t, a, a+.35) * (1 - po), blur: (1-P(t,a,a+.4))*8 + po*8 });
   });
 
   // ---------- scene 7: tiga map ----------
   units.forEach((u, i) => {
-    const a = 16.55 + i*.55;
+    // map muncul saat "Di sini sudah ada dokumennya"; angka & judul ikut VO per organ
+    const a = 21.8 + i*.3;
+    const v = [23.6, 25.15, 26.65][i];
     const pin = P(t, a, a + .55, ease.backS);
     put(u, { y: (1-pin)*260, o: P(t, a, a+.3), blur: (1-P(t,a,a+.4))*6 });
-    put(u.querySelector('.sheet'), { y: (1-P(t, a+.35, a+.9, ease.out4))*130 });
-    nums[i].textContent = count(t, a + .15, a + 1.1, target[i]);
+    put(u.querySelector('.sheet'), { y: (1-P(t, v, v+.55, ease.out4))*130 });
+    put(u.querySelector('.front'), { s: 1 + .04*(P(t, v, v+.15) - P(t, v+.3, v+.6)) });
+    nums[i].textContent = count(t, v, v + .9, target[i]);
   });
   // scene 8: map mengecil ke atas
-  const fp = P(t, 19.9, 20.6, ease.io3);
+  const fp = P(t, 28.1, 28.8, ease.io3);
   put($('#folders'), { y: lerp(0, 30, fp), s: lerp(1, .55, fp) });
 
   // ---------- scene 8: nama, pita, tombol ----------
-  put($('#name'), inout(t, 20.35, null, .5, 0, { dy: 50 }));
-  const rp = P(t, 20.65, 21.15, ease.out4);
+  put($('#name'), inout(t, 28.5, null, .5, 0, { dy: 50 }));
+  const rp = P(t, 29.0, 29.5, ease.out4);
   const rib = $('#ribbon');
   rib.style.clipPath = `polygon(${(50-50*rp)}% 0, ${(50+50*rp)}% 0, ${(50+47*rp)}% 50%, ${(50+50*rp)}% 100%, ${(50-50*rp)}% 100%, ${(50-47*rp)}% 50%)`;
   put(rib, { o: rp > 0 ? 1 : 0 });
-  const cp2 = P(t, 21.05, 21.6, ease.backS);
-  const pulse = 1 + .025 * Math.max(0, Math.sin((t - 21.8) * 4.2)) * (t > 21.8 ? 1 : 0);
-  put($('#cta'), { y: (1-cp2)*120, o: P(t, 21.05, 21.3), s: pulse });
-  const sh = clamp((t - 21.7) / .9);
+  const cp2 = P(t, 30.5, 31.05, ease.backS);
+  const pulse = 1 + .025 * Math.max(0, Math.sin((t - 31.3) * 4.2)) * (t > 31.3 ? 1 : 0);
+  put($('#cta'), { y: (1-cp2)*120, o: P(t, 30.5, 30.75), s: pulse });
+  const sh = clamp((t - 31.2) / .9);
   put($('#ctaShine i'), { x: lerp(-200, 1100, ease.io2(sh)) });
 }
 

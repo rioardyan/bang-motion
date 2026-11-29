@@ -5,6 +5,9 @@ import numpy as np, wave, os
 SR = 48000
 DUR = 23.5
 N = int(SR * DUR)
+def set_dur(d):
+    global DUR, N
+    DUR = d; N = int(SR * d)
 rng = np.random.default_rng(29)
 os.makedirs('audio', exist_ok=True)
 
@@ -98,7 +101,7 @@ def finish(buf, name, fade_in=0.0):
     print('audio', name)
 
 # ---------------- R1: instrumental tenang, ketukan jelas, 96 BPM ----------------
-def make_r1():
+def make_r1(lits=(4.0, 7.0, 10.0, 12.8), folders=(16.6, 17.15, 17.7), cta=21.1, name='R1'):
     b = np.zeros((2, N)); beat = 60 / 96
     chords = [[60, 64, 67, 71], [57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 67]]
     bars = int(DUR / (4 * beat)) + 1
@@ -115,12 +118,12 @@ def make_r1():
         for k, m in enumerate([ch[1] + 12, ch[2] + 12, ch[3] + 12, ch[2] + 12]):
             add(b, pluck(mtof(m), .5), t0 + k * beat + beat * .5, .09, -.3 + .2 * k)
     # bunyi "benar" saat tombol menyala + tik saat memilih
-    for lit in [4.0, 7.0, 10.0, 12.8]:
+    for lit in lits:
         add(b, bell(mtof(84)), lit, .28); add(b, bell(mtof(91)), lit + .07, .18)
         for s in range(3): add(b, noise_hit(.03, decay=120), lit - .9 + s * .26, .08)
-    for i in range(3): add(b, bell(mtof(79 + i * 3), .8), 16.6 + i * .55, .12)   # map muncul
-    add(b, bell(mtof(88), 1.5), 21.1, .15)
-    finish(reverb(b, 1.2, .2), 'R1')
+    for i in range(3): add(b, bell(mtof(79 + i * 3), .8), folders[i], .12)   # map muncul
+    add(b, bell(mtof(88), 1.5), cta, .15)
+    finish(reverb(b, 1.2, .2), name)
 
 # ---------------- R3: piano pelan, 66 BPM ----------------
 def make_r3():
@@ -174,4 +177,9 @@ def make_n4():
     b += music
     finish(reverb(b, 1.0, .18), 'N4')
 
-make_r1(); make_r3(); make_n4()
+import sys
+if len(sys.argv) > 1 and sys.argv[1] == 'r1vo':
+    # musik latar R1 untuk versi ber-VO (34 dtk, ding ikut jawaban di VO)
+    set_dur(34.0); make_r1(lits=(6.41, 9.17, 12.63, 15.6), folders=(23.6, 25.15, 26.65), cta=30.5, name='R1-bed')
+else:
+    make_r1(); make_r3(); make_n4()
