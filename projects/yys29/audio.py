@@ -126,7 +126,7 @@ def make_r1(lits=(4.0, 7.0, 10.0, 12.8), folders=(16.6, 17.15, 17.7), cta=21.1, 
     finish(reverb(b, 1.2, .2), name)
 
 # ---------------- R3: piano pelan, 66 BPM ----------------
-def make_r3():
+def make_r3(sheets=(12.15, 13.2, 14.25, 15.3, 16.35), name='R3'):
     b = np.zeros((2, N)); beat = 60 / 66
     prog = [[45, 57, 60, 64], [41, 53, 57, 60], [48, 55, 60, 64], [43, 55, 59, 62]]   # Am F C G
     mel = [76, 74, 72, 74, 72, 71, 67, 69]
@@ -141,10 +141,10 @@ def make_r3():
             add(b, piano(mtof(mel[(2*i) % 8]), 3, .8), t0 + beat * .02, .45, .25)
             add(b, piano(mtof(mel[(2*i + 1) % 8]), 3, .7), t0 + 2 * beat, .4, .25)
     # gesekan kertas lembut saat lembar masuk
-    for a in [12.15, 13.2, 14.25, 15.3, 16.35]:
+    for a in sheets:
         sw = lowpass(noise_hit(.35, hp=False, decay=9), 2500)
         add(b, sw, a, .5, .4)
-    finish(reverb(b, 2.0, .35), 'R3')
+    finish(reverb(b, 2.0, .35), name)
 
 # ---------------- N4: notifikasi pelan, lalu musik ringan ----------------
 def make_n4():
@@ -181,5 +181,7 @@ import sys
 if len(sys.argv) > 1 and sys.argv[1] == 'r1vo':
     # musik latar R1 untuk versi ber-VO (34 dtk, ding ikut jawaban di VO)
     set_dur(34.0); make_r1(lits=(6.41, 9.17, 12.63, 15.6), folders=(23.6, 25.15, 26.65), cta=30.5, name='R1-bed')
+elif len(sys.argv) > 1 and sys.argv[1] == 'r3vo':
+    set_dur(40.2); make_r3(sheets=(21.15, 23.55, 25.38, 26.48, 27.65), name='R3-bed')
 else:
     make_r1(); make_r3(); make_n4()
