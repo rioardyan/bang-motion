@@ -147,7 +147,7 @@ def make_r3(sheets=(12.15, 13.2, 14.25, 15.3, 16.35), name='R3'):
     finish(reverb(b, 2.0, .35), name)
 
 # ---------------- N4: notifikasi pelan, lalu musik ringan ----------------
-def make_n4():
+def make_n4(mt=(3.7, 5.3, 6.9), typ=8.15, m0=9.0, name='N4'):
     b = np.zeros((2, N))
     def notif():
         n = int(.32 * SR); t = np.arange(n) / SR
@@ -155,10 +155,10 @@ def make_n4():
         s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-((t % .08 if False else t) - 0) * 0)
         e = np.where(t < .08, np.exp(-t * 25), np.exp(-(t - .08) * 14)) * np.clip(t / .003, 0, 1)
         return s * e
-    for a in [3.7, 5.3, 6.9]: add(b, notif(), a, .32)
-    for k in range(6): add(b, noise_hit(.02, decay=200), 8.15 + k * .13, .05)   # ketik
+    for a in mt: add(b, notif(), a, .32)
+    for k in range(6): add(b, noise_hit(.02, decay=200), typ + k * .13, .05)   # ketik
     # musik ringan mulai detik 9
-    beat = 60 / 104; m0 = 9.0
+    beat = 60 / 104
     music = np.zeros((2, N))
     chords = [[62, 66, 69], [59, 62, 66], [55, 59, 62], [57, 61, 64]]  # D Bm G A
     k = 0; t = m0
@@ -175,7 +175,7 @@ def make_n4():
     tt = np.arange(N) / SR
     music *= np.clip((tt - m0) / 1.2, 0, 1)
     b += music
-    finish(reverb(b, 1.0, .18), 'N4')
+    finish(reverb(b, 1.0, .18), name)
 
 import sys
 if len(sys.argv) > 1 and sys.argv[1] == 'r1vo':
@@ -183,5 +183,7 @@ if len(sys.argv) > 1 and sys.argv[1] == 'r1vo':
     set_dur(34.0); make_r1(lits=(6.41, 9.17, 12.63, 15.6), folders=(23.6, 25.15, 26.65), cta=30.5, name='R1-bed')
 elif len(sys.argv) > 1 and sys.argv[1] == 'r3vo':
     set_dur(40.2); make_r3(sheets=(21.15, 23.55, 25.38, 26.48, 27.65), name='R3-bed')
+elif len(sys.argv) > 1 and sys.argv[1] == 'n4vo':
+    set_dur(41.4); make_n4(mt=(7.55, 10.2, 12.75), typ=13.9, m0=14.8, name='N4-bed')
 else:
     make_r1(); make_r3(); make_n4()
