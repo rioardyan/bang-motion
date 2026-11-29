@@ -1,12 +1,13 @@
-# Naskah VO — YYS29 (R1, R3, N4)
+# Naskah VO — YYS29 (R1, R3, N4) · Eleven v4
 
-## Cara generate di ElevenLabs
-- Buat **satu file per video**: `YYS29-R1-VO.mp3`, `YYS29-R3-VO.mp3`, `YYS29-N4-VO.mp3`.
+## Cara generate
+- Model: **Eleven v4**. Satu file per video: `YYS29-R1-VO.mp3`, `YYS29-R3-VO.mp3`, `YYS29-N4-VO.mp3`.
 - Suara: pria dewasa, tenang, hangat, bahasa Indonesia. Pakai suara yang sama untuk ketiga video.
-- Model: Multilingual v2 (atau v3). Stability sekitar 50, speed 1.0–1.05.
-- Tempel naskah **per video sekaligus**, termasuk baris kosong. Baris kosong memberi jeda antaradegan.
-- Tanpa musik. Musik saya tambahkan sendiri dan saya kecilkan di bawah suara.
-- Target total **≤ 23 detik per file**. Kalau lebih panjang, kirim saja. Saya yang menyesuaikan timing animasinya.
+- Tempel blok teks di bawah apa adanya, termasuk tag dalam kurung siku. Tag tidak ikut dibacakan.
+- Tag jeda: `[pause]` = jeda pendek (pengganti "shortpause"), `[long pause]` = jeda panjang.
+- Tag nada (`[curious]`, `[confident]`, dst.) berlaku untuk kalimat sesudahnya.
+- Tanpa musik. Musik saya tambahkan dan saya kecilkan di bawah suara.
+- Target **≤ 23 detik per file**. Kalau meleset, kirim saja. Saya yang menggeser timing animasi.
 - Angka sengaja ditulis dengan huruf supaya dibaca benar.
 
 ---
@@ -24,24 +25,22 @@
 | 7 | 16,5–20 | Di sini sudah ada dokumennya. Dua belas untuk Pembina, lima belas untuk Pengurus, sepuluh untuk Pengawas. |
 | 8 | 20–23,5 | Sistem Tata Kelola Yayasan. Pastikan tiap organ tahu tugasnya. |
 
-Teks untuk ditempel:
-
 ```
-Tebak, ini tugas siapa?
+[playful] Tebak, ini tugas siapa? [pause]
 
-Mengangkat dan memberhentikan Pengurus… Pembina.
+[curious] Mengangkat dan memberhentikan Pengurus… [pause] [confident] Pembina. [pause]
 
-Memeriksa keuangan yayasan… Pengawas.
+[curious] Memeriksa keuangan yayasan… [pause] [confident] Pengawas. [pause]
 
-Mengesahkan program kerja dan anggaran… Pembina.
+[curious] Mengesahkan program kerja dan anggaran… [pause] [confident] Pembina. [pause]
 
-Menjalankan kegiatan sehari-hari… Pengurus.
+[curious] Menjalankan kegiatan sehari-hari… [pause] [confident] Pengurus. [long pause]
 
-Kalau jawabannya beda-beda tiap orang, berarti tugasnya belum tertulis.
+[serious] Kalau jawabannya beda-beda tiap orang, [pause] berarti tugasnya belum tertulis. [pause]
 
-Di sini sudah ada dokumennya. Dua belas untuk Pembina, lima belas untuk Pengurus, sepuluh untuk Pengawas.
+[warm] Di sini sudah ada dokumennya. Dua belas untuk Pembina, lima belas untuk Pengurus, sepuluh untuk Pengawas. [pause]
 
-Sistem Tata Kelola Yayasan. Pastikan tiap organ tahu tugasnya.
+[confident] Sistem Tata Kelola Yayasan. [pause] Pastikan tiap organ tahu tugasnya.
 ```
 
 ---
@@ -58,22 +57,20 @@ Sistem Tata Kelola Yayasan. Pastikan tiap organ tahu tugasnya.
 | 6 | 17,5–20 | Sistem Tata Kelola Yayasan. Seratus tujuh puluh dua dokumen, empat belas kategori. |
 | 7 | 20–23,5 | Serahkan yayasan dengan aturan yang tertulis. |
 
-Teks untuk ditempel:
-
 ```
-Suatu hari, jabatan Bapak diserahkan ke orang lain.
+[calm, slowly] Suatu hari, [pause] jabatan Bapak diserahkan ke orang lain. [pause]
 
-Pengganti Bapak menerima apa? Kalau isinya hanya SK dan stempel…
+[thoughtful] Pengganti Bapak menerima apa? [pause] Kalau isinya hanya SK dan stempel… [pause]
 
-…pertanyaannya akan datang satu per satu.
+[thoughtful] …pertanyaannya akan datang satu per satu. [long pause]
 
-Dan pengganti Bapak harus menebak semuanya.
+[serious] Dan pengganti Bapak harus menebak semuanya. [pause]
 
-Isi map serah terima dengan yang benar-benar dibutuhkan. Berita acara dan memori jabatan, register keputusan Pembina, daftar aset, matriks kewenangan, sampai panduan suksesi.
+[warm] Isi map serah terima dengan yang benar-benar dibutuhkan. [pause] Berita acara dan memori jabatan, register keputusan Pembina, daftar aset, matriks kewenangan, sampai panduan suksesi. [pause]
 
-Sistem Tata Kelola Yayasan. Seratus tujuh puluh dua dokumen, empat belas kategori.
+[confident] Sistem Tata Kelola Yayasan. Seratus tujuh puluh dua dokumen, empat belas kategori. [pause]
 
-Serahkan yayasan dengan aturan yang tertulis.
+[warm, confident] Serahkan yayasan dengan aturan yang tertulis.
 ```
 
 ---
@@ -89,24 +86,18 @@ Serahkan yayasan dengan aturan yang tertulis.
 | 5 | 17,5–20 | Semua keputusan tercatat di satu register. Bisa dicari lagi kapan saja. |
 | 6 | 20–23,5 | Sistem Tata Kelola Yayasan. Pastikan keputusan rapat tidak diperdebatkan lagi. |
 
-Adegan 2 sengaja diberi jeda antarkalimat. Di sela jeda itu bunyi notifikasi chat masuk.
-
-Teks untuk ditempel:
+Adegan 2 sengaja diberi jeda antarkalimat. Bunyi notifikasi chat masuk di sela jeda itu.
 
 ```
-Rapat sudah sepakat, tapi bulan depan keputusannya diperdebatkan lagi?
+[curious] Rapat sudah sepakat, [pause] tapi bulan depan keputusannya diperdebatkan lagi? [pause]
 
-Yang satu bilang sudah sepakat.
+[wry] Yang satu bilang sudah sepakat. [pause] Yang lain bilang baru usulan. [pause] Notulennya entah di mana. [long pause]
 
-Yang lain bilang baru usulan.
+[serious] Kalau keputusan rapat hanya diingat, [pause] tiap orang mengingatnya berbeda. [pause]
 
-Notulennya entah di mana.
+[warm] Mulai dari undangan dan agenda rapat Pembina, berita acara, keputusan Pembina, sampai notulen rapat Pengurus dan daftar tindak lanjutnya. [pause]
 
-Kalau keputusan rapat hanya diingat, tiap orang mengingatnya berbeda.
+[reassuring] Semua keputusan tercatat di satu register. [pause] Bisa dicari lagi kapan saja. [pause]
 
-Mulai dari undangan dan agenda rapat Pembina, berita acara, keputusan Pembina, sampai notulen rapat Pengurus dan daftar tindak lanjutnya.
-
-Semua keputusan tercatat di satu register. Bisa dicari lagi kapan saja.
-
-Sistem Tata Kelola Yayasan. Pastikan keputusan rapat tidak diperdebatkan lagi.
+[confident] Sistem Tata Kelola Yayasan. [pause] Pastikan keputusan rapat tidak diperdebatkan lagi.
 ```
